@@ -1,25 +1,8 @@
-"use client";
-
-import { motion } from "framer-motion";
-
-const SectionHeading = ({ index, label, title, accent, description }) => (
-  <motion.div
-    initial={{ opacity: 0, y: -20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    transition={{ duration: 0.5 }}
-    className="flex flex-col gap-4 text-center xl:text-left mb-12"
-  >
-    <span className="font-mono text-sm text-accent/80 tracking-widest">
-      {`// ${index}_${label}`}
-    </span>
-    <h2 className="text-4xl xl:text-5xl font-bold">
-      {title} <span className="gradient-text">{accent}</span>
-    </h2>
-    {description && (
-      <p className="max-w-[600px] text-white/60 mx-auto xl:mx-0">{description}</p>
-    )}
-  </motion.div>
+const SectionHeading = ({ index, title, className = "" }) => (
+  <div className={`reveal mb-14 flex items-start justify-between gap-6 border-t border-rule pt-6 md:mb-20 ${className}`}>
+    <h2 className="max-w-[18ch] text-balance font-serif text-5xl leading-[1] md:text-7xl">{title}</h2>
+    <span aria-hidden="true" className="pt-2 font-mono text-xs text-accent">{index}</span>
+  </div>
 );
 
 export default SectionHeading;

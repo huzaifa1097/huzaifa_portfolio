@@ -1,233 +1,218 @@
 "use client";
 
-import { motion } from "framer-motion";
-import React, { useState } from "react";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { EffectFade } from "swiper/modules";
-import "swiper/css";
-import "swiper/css/effect-fade";
-import { BsArrowUpRight, BsGithub } from "react-icons/bs";
-import TerminalWindow from "@/components/TerminalWindow";
-import SectionHeading from "@/components/SectionHeading";
-
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/components/ui/tooltip";
-
-import Link from "next/link";
+import { useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import WorkSliderBtns from "@/components/WorkSliderBtns";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import SectionHeading from "@/components/SectionHeading";
+import { useReveal } from "@/lib/useReveal";
 
-const aproject = [
-  {
-  "num": "01",
-  "category": "AI & Full Stack",
-  "title": "OmniLeap – Full-Stack AI Agent",
-  "description": "Architected and deployed a complete, full-stack AI agent with long-term memory (RAG), autonomous code execution, and multi-agent collaboration capabilities. The system features a secure, scalable backend built with Python/FastAPI and a modern, aesthetic frontend developed with Next.js/React, fully deployed on a serverless cloud architecture.",
-  "stack": [
-    { name: "Python" },
-    { name: "TypeScript" },
-    { name: "Next.js" },
-    { name: "React.js" },
-    { name: "FastAPI" },
-    { name: "LangChain" },
-    { name: "CrewAI" },
-    { name: "RAG" },
-    { name: "Vector Databases" },
-    { name: "ChromaDB" },
-    { name: "Firebase" },
-    { name: "Google Cloud Run" },
-    { name: "Docker" },
-    { name: "Git" },
-    { name: "GitHub" }
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const AgentGraph = dynamic(() => import("@/components/AgentGraph"), { ssr: false });
+
+const omnileap = {
+  title: "OmniLeap",
+  category: "Full-stack AI agent",
+  image: "/assets2/work/chat-ui.png",
+  live: "https://omni-leap-ai-agent.vercel.app",
+  github: "https://github.com/huzaifa1097/omni-leap-ai-agent",
+  stack: ["Python", "FastAPI", "Next.js", "LangChain", "CrewAI", "ChromaDB", "Firebase", "Docker", "Cloud Run"],
+  steps: [
+    {
+      title: "A request comes in",
+      text: "A Next.js and React front end sends the conversation to a Python and FastAPI backend, running serverless on Google Cloud Run.",
+    },
+    {
+      title: "It remembers",
+      text: "Long-term memory through RAG: relevant past context is pulled from a ChromaDB vector store before the model sees the request.",
+    },
+    {
+      title: "Agents split the work",
+      text: "LangChain and CrewAI agents plan, delegate to each other and execute code on their own to get the task done.",
+    },
+    {
+      title: "An answer ships",
+      text: "The result comes back grounded in that memory, from a Dockerised system I built and deployed end to end.",
+    },
   ],
-  "image": "/assets2/work/chat-ui.png",
-  "live": "https://omni-leap-ai-agent.vercel.app",
-  "github": "https://github.com/huzaifa1097/omni-leap-ai-agent"
-},
+};
+
+const more = [
   {
-    num:"02",
-    category :"backend",
-    title :" Uber-Style Ride Booking Backend",
-    description:
-    "Built a RESTful backend API using Java Spring Boot, simulating Uber’s ride-booking system with role-based access (Rider, Driver, Admin), JWT authentication, and PostgreSQL + PostGIS for spatial queries. Implemented booking, cancellation, driver assignment, and ride status update workflows. Deployed the project on AWS Elastic Beanstalk and tested all endpoints via Postman.",
-    stack:[
-  { name: "Java" },
-  { name: "Spring Boot" },
-  { name: "Spring Security" },
-  { name: "Spring Data JPA" },
-  { name: "PostgreSQL" },
-  { name: "PostGIS" },
-  { name: "JWT" },
-  { name: "Maven" },
-  { name: "Postman" },
-  { name: "Swagger UI" },
-  { name: "REST API" },
-  { name: "AWS Elastic Beanstalk" },
-  { name: "Git" },
-  { name: "GitHub" }],
-  image: "/assets2/work/uber.png",
-  live: "http://uber-spring-boot-env.eba-retfie2d.eu-north-1.elasticbeanstalk.com/swagger-ui/index.html",
-  github: "https://github.com/huzaifa1097/uber-spring-boot",
- },
-   {
+    num: "02",
+    title: "Uber-style ride booking API",
+    category: "Backend",
+    summary: "REST API with Rider, Driver and Admin roles, JWT auth, and PostGIS spatial queries for driver matching. Deployed on AWS Elastic Beanstalk.",
+    stack: "Java · Spring Boot · PostgreSQL · PostGIS",
+    image: "/assets2/work/uber.png",
+    live: "http://uber-spring-boot-env.eba-retfie2d.eu-north-1.elasticbeanstalk.com/swagger-ui/index.html",
+    github: "https://github.com/huzaifa1097/uber-spring-boot",
+  },
+  {
     num: "03",
-    category: "Full Stack",
     title: "Stubnb",
-    description:
-      "Stubnb is a full-stack web application designed specifically for students seeking affordable and convenient accommodations. Built using the MERN stack (MongoDB, Express, React, and Node.js), Stubnb provides a dedicated platform where students can easily search for, book, and manage rental accommodations near their educational institutions.Stubnb offers a user-friendly experience with secure user authentication, property listings, booking systems, and peer reviews. With a focus on student needs, Stubnb includes features such as budget-friendly filters, proximity search to campuses, and flexible lease options. The platform is fully responsive and optimized for both mobile and desktop, providing a seamless experience across devices.",
-    stack: [{ name: "Html 5" },
-       { name: "Css 3" },
-       {name:"JavaScript"},
-       {name:"MongoDb"},
-        {name:"Express.js"},
-         {name:"React.js"},
-         {name:"Node.js"},
-         {name:"Tailwind CSS"},
-          {name:"Vite"}],
+    category: "Full stack",
+    summary: "A MERN app where students search, book and review housing near their campus, with budget filters and proximity search.",
+    stack: "MongoDB · Express · React · Node.js",
     image: "/assets2/work/stubnb.png",
     live: "https://stubnb.netlify.app",
     github: "https://github.com/huzaifa1097/Stubnb",
   },
   {
     num: "04",
-    category: "Frontend",
-    title: "Spotify Clone",
-    description:
-      "This clone is an exciting and engaging project built using HTML and CSS that replicates the user interface and design of the popular music streaming platform, Spotify. With a keen focus on user experience and aesthetics, This Clone aims to provide a seamless and visually appealing music streaming experience for both music enthusiasts and web developers looking to hone their front-end development skills.",
-    stack: [{ name: "Html 5" }, { name: "Css 3" }],
+    title: "Spotify interface clone",
+    category: "Front end",
+    summary: "A recreation of Spotify's web player interface in plain HTML and CSS.",
+    stack: "HTML · CSS",
     image: "/assets2/work/Spotify.png",
     live: "https://lowkeyhuzaifa.github.io/Spotify-Clone",
     github: "https://github.com/huzaifa1097/Spotify-Clone",
   },
-
-
-
 ];
 
-const ProjectsSection = () => {
-  const [project, setProject] = useState(aproject[0]);
+const Links = ({ live, github }) => (
+  <div className="flex gap-6 font-mono text-xs uppercase tracking-[0.15em]">
+    <a href={live} target="_blank" rel="noopener noreferrer" className="link-draw text-paper">
+      Live ↗
+    </a>
+    <a href={github} target="_blank" rel="noopener noreferrer" className="link-draw text-muted hover:text-paper">
+      Code ↗
+    </a>
+  </div>
+);
 
-  const handleSlideChange = (swiper) => {
-    const currentIndex = swiper.activeIndex;
-    setProject(aproject[currentIndex]);
-  };
+const ProjectsSection = () => {
+  const scope = useRef();
+  const pin = useRef();
+  const list = useRef();
+  const previewBox = useRef();
+  const [step, setStep] = useState(3);
+  const [pinned, setPinned] = useState(false);
+  const [preview, setPreview] = useState(0);
+
+  useReveal(scope);
+
+  useGSAP(
+    () => {
+      gsap.matchMedia().add("(min-width: 960px) and (prefers-reduced-motion: no-preference)", () => {
+        setPinned(true);
+        setStep(0);
+        ScrollTrigger.create({
+          trigger: pin.current,
+          start: "top top",
+          end: () => `+=${window.innerHeight * 2.4}`,
+          pin: true,
+          onUpdate: (self) => setStep(Math.min(3, Math.floor(self.progress * 4))),
+        });
+        // sticky can't work inside the smoother's transformed content, so pin the preview instead
+        ScrollTrigger.create({
+          trigger: previewBox.current,
+          start: "top 112px",
+          end: () => `+=${Math.max(0, list.current.offsetHeight - previewBox.current.offsetHeight)}`,
+          pin: true,
+        });
+        return () => {
+          setPinned(false);
+          setStep(3);
+        };
+      });
+    },
+    { scope }
+  );
 
   return (
-    <section
-      id="projects"
-      className="min-h-[80vh] flex flex-col justify-center py-12 xl:px-0 scroll-mt-28"
-    >
+    <section id="projects" ref={scope} className="py-24 md:py-32">
       <div className="container mx-auto">
-        <SectionHeading
-          index="04"
-          label="PROJECTS"
-          title="Selected"
-          accent="Work"
-          description="A few things I've built end to end — from AI agents to production backends."
-        />
-        <div className="flex flex-col xl:flex-row xl:gap-[30px]">
-          <TerminalWindow
-            title={`${project.title.trim().toLowerCase().replace(/\s+/g, "-")}.project`}
-            className="w-full xl:w-[50%] xl-h-[480px] order-2 xl:order-none"
-            bodyClassName="flex flex-col justify-between h-full"
-          >
-            <div className="flex flex-col h-[50%] gap-4"> {/* Reduced gap value */}
-              {/* Outline */}
-              <div className="text-8xl leading-none font-extrabold text-transparent text-outline">
-                {project.num}
-              </div>
-              {/* Project category */}
-              <h2 className="text-[42px] font-bold leading-none gradient-text transition-all duration-500 capitalize mt-0 mb-0">
-                {project.category} project
-              </h2>
-              {/* Project description */}
-              <p className="text-white/60 mt-0 mb-0">
-                {project.description}
-              </p>
-            </div>
-            {/* Project details and links */}
-            <div className="mt-4"> {/* Adjusted margin-top for additional spacing */}
-              {/* Stack */}
-              <ul className="flex flex-wrap gap-2">
-                {project.stack.map((item, index) => (
-                  <li key={index} className="neon-chip">
-                    {item.name}
-                  </li>
-                ))}
-              </ul>
-              {/* Border */}
-              <div className="border border-white/10 mb-4 mt-4"></div>
-              {/* Buttons */}
-              <div className="flex items-center gap-4 mt-4">
-                {/* Live link */}
-                <Link href={project.live}>
-                  <TooltipProvider delayDuration={100}>
-                    <Tooltip>
-                      <TooltipTrigger className="w-[55px] h-[55px] rounded-full bg-white/5 flex justify-center items-center group hover:shadow-glow-cyan transition-all duration-300">
-                        <BsArrowUpRight className="text-white text-3xl group-hover:text-accent" />
-                        <TooltipContent>
-                          <p>project</p>
-                        </TooltipContent>
-                      </TooltipTrigger>
-                    </Tooltip>
-                  </TooltipProvider>
-                </Link>
-                {/* GitHub link */}
-                <Link href={project.github}>
-                  <TooltipProvider delayDuration={100}>
-                    <Tooltip>
-                      <TooltipTrigger className="w-[55px] h-[55px] rounded-full bg-white/5 flex justify-center items-center group hover:shadow-glow-purple transition-all duration-300">
-                        <BsGithub className="text-white text-3xl group-hover:text-accent" />
-                        <TooltipContent>
-                          <p>GitHub repository</p>
-                        </TooltipContent>
-                      </TooltipTrigger>
-                    </Tooltip>
-                  </TooltipProvider>
-                </Link>
-              </div>
-            </div>
-          </TerminalWindow>
-          <div className="w-full xl:w-[50%]">
-            <Swiper
-              modules={[EffectFade]}
-              effect="fade"
-              fadeEffect={{ crossFade: true }}
-              spaceBetween={30}
-              slidesPerView={1}
-              className="xl:h-[520px] mb-12"
-              onSlideChange={handleSlideChange}
-            >
-              {aproject.map((project, index) => {
-                return (
-                  <SwiperSlide key={index} className="w-full">
-                    <div className="h-[460px] relative group flex justify-center items-center bg-pink-50/20 rounded-2xl overflow-hidden">
-                      {/*overlay */}
-                    <div className="absolute top-0 bottom-0 w-full h-full bg-gradient-to-t from-primary/70 via-transparent to-transparent z-10"></div>
-                    {/*image */}
-                    <div className="relative w-full h-full">
-                      <Image
-                        src={project.image}
-                        fill="Project Image"
-                        className="object-cover"
-                        alt=""
-                      />
-                    </div>
-                    </div>
+        <SectionHeading index="01" title="Things I've built end to end." />
+      </div>
 
-                  </SwiperSlide>
-                );
-              })}
-              {/*slider buttons */}
-              <WorkSliderBtns containerStyles="flex gap-2 absolute right-0 bottom-[calc(50%-30px)] md:bottom-[calc(50%-10px)] xl:bottom-0 z-20 w-full justify-between xl:w-max xl:justify-none"
+      {/* featured: pinned on desktop while the pipeline lights up step by step */}
+      <div ref={pin} className="lg:flex lg:h-screen lg:items-center lg:pt-16">
+        <div className="container mx-auto grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <div className="flex flex-col justify-center">
+            <h3 className="font-serif text-6xl leading-none md:text-7xl">{omnileap.title}</h3>
+            <p className="mb-8 mt-2 text-muted">{omnileap.category}, architected and deployed end to end.</p>
+            <ol className="space-y-5">
+              {omnileap.steps.map((s, i) => (
+                <li
+                  key={s.title}
+                  className={`grid grid-cols-[2rem_1fr] border-t border-rule pt-4 transition-opacity duration-500 ${
+                    !pinned || i <= step ? "opacity-100" : "opacity-45"
+                  }`}
+                >
+                  <span className={`font-mono text-xs ${!pinned || i <= step ? "text-accent" : "text-muted"}`}>0{i + 1}</span>
+                  <div>
+                    <p className="font-medium">{s.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-muted">{s.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-8 font-mono text-xs leading-relaxed text-muted">{omnileap.stack.join(" · ")}</p>
+            <div className="mt-6">
+              <Links live={omnileap.live} github={omnileap.github} />
+            </div>
+          </div>
+          <AgentGraph
+            step={step}
+            autoplay={!pinned}
+           
+            className="order-first h-[300px] sm:h-[400px] lg:order-none lg:h-[70vh]"
+          />
+        </div>
+      </div>
 
-                btnStyles="bg-accent hover:bg-accent-hover text-primary text-[22px] w-[44px] h-[44px] flex justify-center items-center transition-all"
-              />
-            </Swiper>
+      <div className="container mx-auto">
+        <figure className="reveal mt-16 lg:mt-24">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-rule">
+            <Image src={omnileap.image} alt="OmniLeap chat interface" fill sizes="(min-width: 1200px) 1170px, 100vw" className="object-cover object-top" />
+          </div>
+          <figcaption className="mt-3 font-mono text-xs text-muted">OmniLeap's chat interface</figcaption>
+        </figure>
+
+        {/* more work: numbered rows, the preview on the right follows the hovered row */}
+        <div className="mt-24 grid gap-12 lg:grid-cols-[1fr_440px]">
+          <ul ref={list}>
+            {more.map((p, i) => (
+              <li
+                key={p.num}
+                onMouseEnter={() => setPreview(i)}
+                onFocus={() => setPreview(i)}
+                className="reveal group border-t border-rule py-8 last:border-b"
+              >
+                <div className="grid grid-cols-[3rem_1fr] gap-y-3">
+                  <span className="pt-2 font-mono text-xs text-muted group-hover:text-accent">{p.num}</span>
+                  <div>
+                    <h3 className="font-serif text-4xl leading-tight transition-colors group-hover:text-accent">{p.title}</h3>
+                    <p className="mt-3 max-w-[50ch] text-muted">{p.summary}</p>
+                    <p className="mt-3 font-mono text-xs text-muted">{p.category} · {p.stack}</p>
+                    <div className="relative mt-5 aspect-[16/9] overflow-hidden rounded-lg border border-rule lg:hidden">
+                      <Image src={p.image} alt={`${p.title} screenshot`} fill sizes="100vw" className="object-cover object-top" />
+                    </div>
+                    <div className="mt-5">
+                      <Links live={p.live} github={p.github} />
+                    </div>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden lg:block">
+            <div ref={previewBox} className="sticky top-28 aspect-[4/3] overflow-hidden rounded-lg border border-rule">
+              {more.map((p, i) => (
+                <Image
+                  key={p.num}
+                  src={p.image}
+                  alt={i === preview ? `${p.title} screenshot` : ""}
+                  fill
+                  sizes="440px"
+                  className={`object-cover object-top transition-opacity duration-500 ${i === preview ? "opacity-100" : "opacity-0"}`}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>

@@ -21,31 +21,20 @@ module.exports = {
 
     },
     fontFamily: {
-      primary : "var(--font-jetbrainsMono)",
+      serif: ["var(--font-serif)", "Georgia", "serif"],
+      sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+      mono: ["var(--font-mono)", "ui-monospace", "monospace"],
     },
     extend: {
       colors:{
-        primary:'#0a0a12',
-        surface:{
-          DEFAULT: '#151521',
-          raised: '#1c1c2e',
-        },
+        primary:'#0E0E0C', // ink background
+        paper:'#EDE8DF',
+        muted:'#8A857C',
+        rule:'#2A2824',
         accent:{
-          DEFAULT: '#00f0ff',
-          hover: '#33f5ff',
-          purple: '#a855f7',
-          magenta: '#ff2ea6',
+          DEFAULT: '#FF5A1F',
+          hover: '#FF7A47',
         },
-      },
-      backgroundImage: {
-        'neon-gradient': 'linear-gradient(135deg, #00f0ff 0%, #a855f7 50%, #ff2ea6 100%)',
-        'neon-gradient-soft': 'linear-gradient(135deg, rgba(0,240,255,0.15), rgba(168,85,247,0.15), rgba(255,46,166,0.15))',
-      },
-      boxShadow: {
-        'glow-cyan': '0 0 20px rgba(0,240,255,0.35), 0 0 60px rgba(0,240,255,0.15)',
-        'glow-purple': '0 0 20px rgba(168,85,247,0.35), 0 0 60px rgba(168,85,247,0.15)',
-        'glow-magenta': '0 0 20px rgba(255,46,166,0.35)',
-        'glass': '0 8px 32px rgba(0,0,0,0.45)',
       },
       keyframes: {
         "accordion-down": {
@@ -56,26 +45,10 @@ module.exports = {
           from: { height: "var(--radix-accordion-content-height)" },
           to: { height: "0" },
         },
-        "pulse-glow": {
-          "0%, 100%": { boxShadow: "0 0 20px rgba(0,240,255,0.35)" },
-          "50%": { boxShadow: "0 0 40px rgba(0,240,255,0.6)" },
-        },
-        "blob-move": {
-          "0%, 100%": { transform: "translate(0,0) scale(1)" },
-          "33%": { transform: "translate(30px,-40px) scale(1.1)" },
-          "66%": { transform: "translate(-20px,20px) scale(0.95)" },
-        },
-        "gradient-x": {
-          "0%, 100%": { backgroundPosition: "0% 50%" },
-          "50%": { backgroundPosition: "100% 50%" },
-        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
-        "pulse-glow": "pulse-glow 2.5s ease-in-out infinite",
-        "blob": "blob-move 12s ease-in-out infinite",
-        "gradient-x": "gradient-x 6s ease infinite",
       },
     },
   },
