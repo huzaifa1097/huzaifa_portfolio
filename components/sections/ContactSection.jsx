@@ -1,118 +1,95 @@
 "use client";
 
-import { Button } from "@/components/ui/button";
+import { useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-
-import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt } from "react-icons/fa";
-
-const info = [
-  {
-    icon: <FaPhoneAlt />,
-    title: 'Phone',
-    description: '(+91) 9415098983',
-  },
-  {
-    icon: <FaEnvelope />,
-    title: 'Email',
-    description: 'ahmadhuzaifa1097@gmail.com',
-  },
-  {
-    icon: <FaMapMarkerAlt />,
-    title: 'Address',
-    description: '529-A/1517, Pant Nagar, Khurram Nagar, Lucknow, U.P. 226022.',
-  },
-];
-
-import { motion } from "framer-motion";
-import { staggerContainer, fadeUp } from "@/components/motion/variants";
-import TerminalWindow from "@/components/TerminalWindow";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import Social from "@/components/Social";
 import SectionHeading from "@/components/SectionHeading";
+import { services } from "@/components/sections/ServicesSection";
+import { useReveal } from "@/lib/useReveal";
 
-const glowClasses = ["hover:shadow-glow-cyan", "hover:shadow-glow-purple", "hover:shadow-glow-magenta"];
+const EMAIL = "ahmadhuzaifa1097@gmail.com";
+const PHONE = "+91 94150 98983";
+
+const field = "h-12 rounded-none border-0 border-b border-rule bg-transparent px-0 text-base text-paper placeholder:text-muted focus-visible:border-accent focus-visible:ring-0 focus-visible:ring-offset-0";
 
 const ContactSection = () => {
+  const scope = useRef();
+  const [topic, setTopic] = useState("");
+  useReveal(scope);
+
+  // No backend: hand the message to the visitor's mail app, prefilled.
+  const onSubmit = (e) => {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const subject = `${topic || "Hello"} — from ${f.get("name")}`;
+    const body = `${f.get("message")}\n\n${f.get("name")} (${f.get("email")})`;
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
   return (
-    <section id="contact" className="py-12 scroll-mt-28">
+    <section id="contact" ref={scope} className="py-24 md:py-32">
       <div className="container mx-auto">
-        <SectionHeading
-          index="05"
-          label="CONTACT"
-          title="Let's"
-          accent="Talk"
-          description="Have a project in mind or just want to connect? Send me a message and I'll get back to you."
-        />
-        <div className="flex flex-col xl:flex-row gap-[30px] justify-center">
-          {/* Form */}
-          <TerminalWindow
-            title="contact.compose"
-            className="xl:w-[54%] order-2 xl:order-none mb-16 xl:mb-0"
-          >
-            <form className="flex flex-col gap-6 w-full">
-              {/* Input fields */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <Input type="text" placeholder="First Name" className="bg-white/5 border-white/10 focus-visible:ring-accent focus-visible:border-accent" />
-                <Input type="text" placeholder="Last Name" className="bg-white/5 border-white/10 focus-visible:ring-accent focus-visible:border-accent" />
-                <Input type="email" placeholder="Email Address" className="bg-white/5 border-white/10 focus-visible:ring-accent focus-visible:border-accent" />
-                <Input type="phone" placeholder="Phone Number" className="bg-white/5 border-white/10 focus-visible:ring-accent focus-visible:border-accent" />
-              </div>
-              {/* Select */}
-              <Select>
-                <SelectTrigger className="w-full bg-white/5 border-white/10 focus:ring-accent">
-                  <SelectValue placeholder="Select a service" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectGroup>
-                    <SelectLabel>Select a Service</SelectLabel>
-                    <SelectItem value="web-development">Web Development</SelectItem>
-                    <SelectItem value="ui-ux-design">UI/UX Design</SelectItem>
-                    <SelectItem value="agentic-ai">Agentic Workflow Automation</SelectItem>
-                    <SelectItem value="rag-llm">RAG &amp; LLM Integration</SelectItem>
-                  </SelectGroup>
-                </SelectContent>
-              </Select>
-              {/* Textarea */}
-              <Textarea className="h-[200px] bg-white/5 border-white/10 focus-visible:ring-accent focus-visible:border-accent" placeholder="Type your message here" />
-              {/* Button */}
-              <Button size="lg" className="max-w-40 glow-border">
-                Send Message
-              </Button>
-            </form>
-          </TerminalWindow>
-          {/* Info */}
-          <div className="flex-1 flex items-center xl:justify-end order-1 xl:order-1-none mb-8 xl:mb-0">
-            <motion.ul
-              variants={staggerContainer(0.15, 0.1)}
-              initial="hidden"
-              whileInView="show"
-              viewport={{ once: true }}
-              className="flex flex-col gap-10"
+        <SectionHeading index="05" title="Have something to build? Let's talk." />
+
+        <div className="grid gap-16 lg:grid-cols-2 lg:gap-20">
+          <div className="reveal">
+            <a
+              href={`mailto:${EMAIL}`}
+              className="link-draw break-all font-serif text-[clamp(1.75rem,4vw,3rem)] leading-tight text-accent"
             >
-              {info.map((item, index) => {
-                return (
-                  <motion.li variants={fadeUp} key={index} className="flex items-center gap-6">
-                    <div className={`w-[52px] h-[52px] xl:w-[72px] xl:h-[72px] glass-card text-accent flex items-center justify-center transition-all duration-300 ${glowClasses[index % glowClasses.length]}`}>
-                      <div className="text-[28px]">{item.icon}</div>
-                    </div>
-                    <div className="flex-1">
-                      <p className="text-white/60">{item.title}</p>
-                      <h3 className="text-xl">{item.description}</h3>
-                    </div>
-                  </motion.li>
-                );
-              })}
-            </motion.ul>
+              {EMAIL}
+            </a>
+            <dl className="mt-10 space-y-4">
+              <div className="grid grid-cols-[6rem_1fr] border-t border-rule pt-4">
+                <dt className="text-sm text-muted">Phone</dt>
+                <dd>
+                  <a href={`tel:${PHONE.replace(/\s/g, "")}`} className="link-draw">
+                    {PHONE}
+                  </a>
+                </dd>
+              </div>
+              <div className="grid grid-cols-[6rem_1fr] border-t border-rule pt-4">
+                <dt className="text-sm text-muted">Based in</dt>
+                <dd>Lucknow, India</dd>
+              </div>
+            </dl>
+            <Social containerStyles="mt-10 flex flex-wrap gap-x-6 gap-y-2" />
           </div>
+
+          <form onSubmit={onSubmit} className="reveal flex flex-col gap-6">
+            <div className="grid gap-6 md:grid-cols-2">
+              <Input name="name" required autoComplete="name" placeholder="Your name" aria-label="Your name" className={field} />
+              <Input name="email" type="email" required autoComplete="email" placeholder="Email" aria-label="Email" className={field} />
+            </div>
+            <Select value={topic} onValueChange={setTopic}>
+              <SelectTrigger aria-label="What is it about?" className={`${field} w-full text-left ${topic ? "" : "text-muted"}`}>
+                <SelectValue placeholder="What is it about?" />
+              </SelectTrigger>
+              <SelectContent className="border-rule bg-primary text-paper">
+                {services.map((s) => (
+                  <SelectItem key={s.title} value={s.title}>
+                    {s.title}
+                  </SelectItem>
+                ))}
+                <SelectItem value="Something else">Something else</SelectItem>
+              </SelectContent>
+            </Select>
+            <Textarea
+              name="message"
+              required
+              placeholder="Tell me about the project"
+              aria-label="Message"
+              className={`${field} h-40 resize-none py-3`}
+            />
+            <button
+              type="submit"
+              className="self-start rounded-full bg-accent px-7 py-3 text-sm font-medium text-primary transition-colors hover:bg-accent-hover"
+            >
+              Send message
+            </button>
+          </form>
         </div>
       </div>
     </section>
